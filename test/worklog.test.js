@@ -37,6 +37,7 @@ const form = obj => ({method: 'POST', body: new URLSearchParams(obj).toString(),
 // ---------- sign-in ----------
 t('signed out, / goes to the sign-in page', (await req('/')).headers.get('Location') === '/login');
 const lp = await (await req('/login')).text();
+t('pages use relative paths, so they also work inside the VectorPC app at app.vectorpc.co.za/worklog/', /action="login"/.test(lp) && /src="mark\.svg"/.test(lp) && !/(href|src|action)="\/[a-z]/.test(lp));
 t('sign-in page has username and password', lp.includes('name="username"') && lp.includes('type="password"') && !lp.includes('No password is set'));
 const bad = await req('/login', form({username: 'ricky', password: 'nope'}));
 t('wrong password is refused', bad.status === 401 && (await bad.text()).includes('Wrong username or password'));

@@ -16,8 +16,8 @@ export function client() {
   function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2600); }
 
   async function api(path, opts = {}) {
-    const r = await fetch('/admin/api' + path, {...opts, headers: {'Content-Type': 'application/json', ...(opts.headers || {})}, credentials: 'same-origin'});
-    if (r.status === 401) { location.href = '/login'; throw new Error('Signed out'); }
+    const r = await fetch('admin/api' + path, {...opts, headers: {'Content-Type': 'application/json', ...(opts.headers || {})}, credentials: 'same-origin'});
+    if (r.status === 401) { location.href = 'login'; throw new Error('Signed out'); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'Request failed (' + r.status + ')');
     return j;
@@ -59,7 +59,7 @@ export function client() {
   async function loadEntries() {
     $('#filters').classList.toggle('custom-on', $('#f-range').value === 'custom');
     const qs = query();
-    $('#csv').href = '/admin/api/entries.csv?' + qs;
+    $('#csv').href = 'admin/api/entries.csv?' + qs;
     try {
       const r = await api('/entries?' + qs);
       entries = r.entries;
@@ -309,7 +309,7 @@ with one POST /entries {"entries":[...]} call.`;
     if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Claude disconnects. Tap again'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'New token'; }, 3500); return; }
     await api('/settings/new-token', {method: 'POST'}); toast('New token made. Update the connector URL in Claude'); loadSettings();
   };
-  $('#sign-out-all').onclick = async () => { await api('/settings/sign-out-all', {method: 'POST'}); location.href = '/login'; };
+  $('#sign-out-all').onclick = async () => { await api('/settings/sign-out-all', {method: 'POST'}); location.href = 'login'; };
 
   // ---------- import ----------
   const FIELDS = [['date', 'Month (or date)'], ['company', 'Company'], ['description', 'Description'], ['details', 'Details (added under the description)'], ['hours', 'Hours'], ['project', 'Project']];
