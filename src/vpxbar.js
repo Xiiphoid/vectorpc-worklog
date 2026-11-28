@@ -21,8 +21,8 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&'
 // every app, in the order of the home screen; the systems on other addresses open signed in through /go/
 export const VPX_APPS = [
   ['home', '/', 'Home'], ['todo', '/todo', 'Tasks'], ['support', '/go/support', 'Support'], ['monitor', '/go/monitor', 'Monitoring'],
-  ['solar', '/solar', 'Solar'], ['ai', '/ai', 'AI usage'], ['worklog', '/go/worklog', 'Work Log'], ['deskview', '/go/deskview', 'Deskview'],
-  ['servers', '/servers', 'Servers'], ['zoho', '/zoho', 'Zoho'],
+  ['solar', '/solar', 'Solar'], ['ai', '/ai', 'AI usage'], ['servers', '/servers', 'Servers'], ['deskview', '/go/deskview', 'Deskview'],
+  ['worklog', '/go/worklog', 'Work Log'], ['zoho', '/zoho', 'Zoho'],
 ];
 
 /**
